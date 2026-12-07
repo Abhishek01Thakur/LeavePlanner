@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens, read from the "Plan time away" screenshot.
+ * Replace with exact Figma values when available (spec Q7).
+ */
+@theme {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  --color-page: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-subtle: #f8f9fb;
+  --color-line: #e8eaef;
+  --color-line-strong: #d5d9e1;
+
+  --color-ink: #111827;
+  --color-ink-2: #374151;
+  --color-muted: #6b7280;
+  --color-faint: #9ca3af;
+
+  --color-brand: #3d5af1;
+  --color-brand-ink: #2f46c9;
+  --color-brand-soft: #edf1ff;
+  --color-navy: #1f2937;
+
+  --color-good: #2f9e6e;
+  --color-good-ring: #3aa97c;
+  --color-warn: #d97706;
+  --color-warn-soft: #fff4e5;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fef2f2;
+  --color-ring-track: #e9edf2;
+
+  --color-chip-full: #e3e9fd;
+  --color-chip-full-ink: #3b4fd0;
+  --color-chip-half: #fde6d4;
+  --color-chip-half-2: #fbd5b8;
+  --color-chip-half-line: #f6c4a0;
+  --color-chip-half-ink: #c2410c;
+  --color-cell-booked: #f5f7fe;
+
+  --color-orange-soft: #fff1e7;
+  --color-orange: #f2711c;
+
+  --radius-card: 16px;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04);
+  --shadow-seg: 0 1px 2px rgb(16 24 40 / 0.08), 0 1px 1px rgb(16 24 40 / 0.04);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    color: var(--color-ink);
+    background: var(--color-page);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .chip-half {
+    background-image: repeating-linear-gradient(
+      135deg,
+      var(--color-chip-half) 0 5px,
+      var(--color-chip-half-2) 5px 10px
+    );
+    border: 1px solid var(--color-chip-half-line);
+    color: var(--color-chip-half-ink);
+  }
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+  .field-input {
+    width: 100%;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 14px;
+    background: #fff;
+  }
+  .field-input:focus {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 0;
+    border-color: transparent;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 120ms, border-color 120ms;
+  }
+  .btn-primary {
+    background: var(--color-brand);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-brand-ink);
+  }
+  .btn-secondary {
+    background: #fff;
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-ink);
+  }
+  .btn-secondary:hover {
+    background: var(--color-subtle);
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
